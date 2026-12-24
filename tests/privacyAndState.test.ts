@@ -7,13 +7,13 @@ import {
   getVisibleTasksForViewer,
   getVisibleTeams,
   getVisibleUsers,
-} from './privacyGuard';
-import { computeUserMetrics, isTaskApplicableForUserOnDate } from './badges';
-import { buildSafeBackupBundle, parseAndDecryptBackupFile } from './backupAndMigration';
-import { createTaskInDb, updateAppSettingsInDb, updateUserRoleOrTeamInDb } from './store';
-import { AppDatabase, UserProfile } from '../types/domain';
-import { getTodayKey, toDateKey } from '../utils/date';
-import { DEFAULT_APP_SETTINGS } from '../config/defaults';
+} from '../src/services/privacyGuard';
+import { computeUserMetrics, isTaskApplicableForUserOnDate } from '../src/services/badges';
+import { buildSafeBackupBundle, parseAndDecryptBackupFile } from '../src/services/backupAndMigration';
+import { createTaskInDb, updateAppSettingsInDb, updateUserRoleOrTeamInDb } from '../src/services/store';
+import { AppDatabase, UserProfile } from '../src/types/domain';
+import { getTodayKey, toDateKey } from '../src/utils/date';
+import { DEFAULT_APP_SETTINGS } from '../src/config/defaults';
 
 const makeUser = (overrides: Partial<UserProfile>): UserProfile => ({
   id: 'u_default',
